@@ -13,7 +13,7 @@ import {
   MessageCircleQuestion,
   type LucideIcon,
 } from "lucide-react";
-import { formatAed, sapBatches, sapFeeIncludes, sapTracks, trackHours, type SapTrackId } from "@/lib/sap-course";
+import { sapBatches, sapFeeIncludes, sapTracks, trackHours, type SapTrackId } from "@/lib/sap-course";
 import { offices } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SapEnquiryForm, type SapIntent } from "./SapEnquiryForm";
@@ -163,12 +163,7 @@ export function SapCourseExplorer({ children }: { children?: ReactNode }) {
               </div>
 
               <div className="mt-7 border-t border-white/10 pt-6">
-                <p className="text-xs font-semibold tracking-[0.2em] text-palm-300 uppercase">Course fee</p>
-                <div className="mt-3 flex items-baseline justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                  <p className="font-display text-2xl font-bold text-white">{formatAed(current.fees.aed)}</p>
-                  <p className="text-xs text-ink-400">Classroom or online</p>
-                </div>
-
+                <p className="text-xs font-semibold tracking-[0.2em] text-palm-300 uppercase">What's included</p>
                 <ul className="mt-5 space-y-2">
                   {sapFeeIncludes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-ink-100">
