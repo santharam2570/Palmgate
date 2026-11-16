@@ -169,14 +169,14 @@ export function SapEnquiryForm({ intent, onIntentChange, track, onTrackChange }:
           name="message"
           required={!registering}
           rows={3}
-          placeholder={registering ? "Preferred start month, instalment plan, corporate billing…" : "Ask about eligibility, fees, batches or placements"}
+          placeholder={registering ? "Preferred start month, corporate billing…" : "Ask about eligibility, fees, batches or placements"}
           className={`${inputClass} resize-none`}
         />
       </Field>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-400">
-          {registering ? "No payment now. We'll confirm your seat first." : "We reply within one business day."}
+          {registering ? "We'll confirm availability and next steps." : "We reply within one business day."}
         </p>
         <button
           type="submit"

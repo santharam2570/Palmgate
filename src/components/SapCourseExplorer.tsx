@@ -18,10 +18,9 @@ import { offices } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SapEnquiryForm, type SapIntent } from "./SapEnquiryForm";
 
-const enrolSteps = [
-  { title: "Free counselling call", body: "We check your background and recommend the right track." },
-  { title: "Attend a demo class", body: "Sit in on a live session before you commit." },
-  { title: "Confirm your batch", body: "Pay in full or in two instalments to lock in your seat." },
+const enrollSteps = [
+  { title: "Submit your registration", body: "Tell us the track and batch you prefer." },
+  { title: "Confirm your seat", body: "Our team will confirm availability and share payment details." },
 ];
 
 export function SapCourseExplorer({ children }: { children?: ReactNode }) {
@@ -169,7 +168,6 @@ export function SapCourseExplorer({ children }: { children?: ReactNode }) {
                   <p className="font-display text-2xl font-bold text-white">{formatAed(current.fees.aed)}</p>
                   <p className="text-xs text-ink-400">Classroom or online</p>
                 </div>
-                <p className="mt-2.5 text-xs text-ink-400">Two interest-free instalments available.</p>
 
                 <ul className="mt-5 space-y-2">
                   {sapFeeIncludes.map((item) => (
@@ -217,7 +215,7 @@ export function SapCourseExplorer({ children }: { children?: ReactNode }) {
           <div aria-hidden className="glow absolute -bottom-64 -left-40 -z-10 size-[40rem] text-palm-600/30" />
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-palm-300 uppercase">Enrol</p>
+            <p className="text-xs font-semibold tracking-[0.2em] text-palm-300 uppercase">Enroll</p>
             <h3 className="mt-4 font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl">
               Reserve your seat in the <span className="text-gradient">next batch</span>
             </h3>
@@ -226,7 +224,7 @@ export function SapCourseExplorer({ children }: { children?: ReactNode }) {
             </p>
 
             <ol className="mt-8 space-y-5">
-              {enrolSteps.map((step, i) => (
+              {enrollSteps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
                   <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-palm-400/30 bg-palm-400/10 font-display text-sm font-bold text-palm-300">
                     {i + 1}
