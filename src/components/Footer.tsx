@@ -10,7 +10,9 @@ import { site, telHref, whatsappHref } from "@/lib/site";
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Courses", href: "/#courses" },
   { label: "Industries We Serve", href: "/industries" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -91,7 +93,7 @@ export function Footer() {
               <MapPin className="mt-0.5 size-4 shrink-0 text-palm-400" />
               <span>
                 <span className="block font-semibold text-white">{site.legalName}</span>
-                {site.city}, {site.country}
+                {site.country}
               </span>
             </li>
             <li>
@@ -118,7 +120,7 @@ export function Footer() {
           </p>
           <p className="flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-palm-gradient" />
-            {site.city}, {site.country}
+            {site.country}
           </p>
         </div>
       </div>

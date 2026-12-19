@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import { site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact Palmgate International | Ajman, UAE",
+  title: "Contact Palmgate International | UAE",
   description:
-    "Contact Palmgate International FZC LLC in Ajman, UAE for recruitment and staffing, IT projects, outsourcing, corporate training, courses and study abroad enquiries.",
+    "Contact Palmgate International FZC LLC in the UAE for recruitment and staffing, IT projects, outsourcing, corporate training, courses and study abroad enquiries.",
   keywords: ["Palmgate contact", "business enquiries UAE"],
   path: "/contact",
 });
@@ -32,7 +32,7 @@ export default function ContactPage() {
           <p className="mt-3 font-display text-lg font-bold text-white">{site.legalName}</p>
           <ul className="mt-4 space-y-3 text-sm text-ink-100">
             <li className="flex items-center gap-3">
-              <MapPin className="size-4 shrink-0 text-palm-400" /> {site.city}, {site.country}
+              <MapPin className="size-4 shrink-0 text-palm-400" /> {site.country}
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">

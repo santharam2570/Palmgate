@@ -33,10 +33,20 @@
   --animate-spin-reverse: spin-reverse 60s linear infinite;
   --animate-pulse-glow: pulse-glow 5s ease-in-out infinite;
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-modal-in: modal-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-modal-fade: modal-fade 0.3s ease-out both;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes marquee {
     from { transform: translateX(0); }

@@ -44,12 +44,13 @@ export type EnquiryType = {
 };
 
 const trainingAreas = [
-  "SAP & ERP",
-  "Information Technology",
-  "Artificial Intelligence & emerging technologies",
-  "Civil engineering",
-  "Mechanical engineering",
-  "Business, logistics & supply chain",
+  "SAP",
+  "Data & AI",
+  "Software",
+  "Cloud",
+  "Marketing",
+  "Mechanical",
+  "Civil",
 ];
 
 export const studyDestinationOptions = [
@@ -75,11 +76,12 @@ export const enquiryTypes = [
     subject: "Hiring requirements",
     fields: [
       { name: "roles", label: "Roles you are hiring for", kind: "text", required: true, placeholder: "e.g. SAP MM consultant, site engineers" },
-      { name: "positions", label: "Number of positions", kind: "number", placeholder: "e.g. 5" },
+      { name: "positions", label: "Number of positions", kind: "number", required: true, placeholder: "e.g. 5" },
       {
         name: "sourcing",
         label: "Preferred talent source",
         kind: "select",
+        required: true,
         options: ["Candidates within the UAE", "International sourcing (incl. India)", "Open to both"],
       },
     ],
@@ -109,7 +111,7 @@ export const enquiryTypes = [
           "Not sure yet",
         ],
       },
-      { name: "headcount", label: "Headcount required", kind: "number", placeholder: "e.g. 20" },
+      { name: "headcount", label: "Headcount required", kind: "number", required: true, placeholder: "e.g. 20" },
     ],
     messageLabel: "Workforce requirements",
     messagePlaceholder: "Roles, duration, location and when you need people to start",
@@ -185,7 +187,7 @@ export const enquiryTypes = [
           "Project coordinators",
         ],
       },
-      { name: "engagement", label: "Engagement model", kind: "select", options: ["Project-based", "Dedicated resource", "Not sure yet"] },
+      { name: "engagement", label: "Engagement model", kind: "select", required: true, options: ["Project-based", "Dedicated resource", "Not sure yet"] },
     ],
     messageLabel: "Resource requirements",
     messagePlaceholder: "Skills, number of resources, duration and start date",
@@ -197,8 +199,8 @@ export const enquiryTypes = [
     subject: "Corporate training request",
     fields: [
       { name: "area", label: "Training area", kind: "select", required: true, options: [...trainingAreas, "Onboarding or professional development"] },
-      { name: "participants", label: "Number of participants", kind: "number", placeholder: "e.g. 12" },
-      { name: "delivery", label: "Preferred delivery", kind: "select", options: ["On-site", "Online", "Blended", "Not sure yet"] },
+      { name: "participants", label: "Number of participants", kind: "number", required: true, placeholder: "e.g. 12" },
+      { name: "delivery", label: "Preferred delivery", kind: "select", required: true, options: ["On-site", "Online", "Blended", "Not sure yet"] },
     ],
     messageLabel: "Training requirements",
     messagePlaceholder: "Teams involved, skill gaps and objectives",
@@ -214,6 +216,7 @@ export const enquiryTypes = [
         name: "background",
         label: "Your background",
         kind: "select",
+        required: true,
         options: ["Student / fresh graduate", "Working professional", "Changing careers", "Other"],
       },
     ],
@@ -227,8 +230,8 @@ export const enquiryTypes = [
     subject: "Study abroad consultation",
     fields: [
       { name: "destination", label: "Preferred destination", kind: "select", required: true, options: studyDestinationOptions },
-      { name: "level", label: "Study level", kind: "select", options: ["Undergraduate", "Postgraduate", "Other"] },
-      { name: "qualification", label: "Highest qualification", kind: "text", placeholder: "e.g. Grade 12, Bachelor of Commerce" },
+      { name: "level", label: "Study level", kind: "select", required: true, options: ["Undergraduate", "Postgraduate", "Other"] },
+      { name: "qualification", label: "Highest qualification", kind: "text", required: true, placeholder: "e.g. Grade 12, Bachelor of Commerce" },
     ],
     messageLabel: "Your goals",
     messagePlaceholder: "Preferred course, intake, budget and anything else we should know",

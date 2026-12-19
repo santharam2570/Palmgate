@@ -7,17 +7,27 @@ export function Field({
   label,
   htmlFor,
   className = "",
+  labelClassName = "mb-1.5 block text-sm font-semibold text-ink-800",
+  required = false,
   children,
 }: {
   label: string;
   htmlFor: string;
   className?: string;
+  labelClassName?: string;
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-ink-800">
+      <label htmlFor={htmlFor} className={labelClassName}>
         {label}
+        {required && (
+          <span className="text-rose-500" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        )}
       </label>
       {children}
     </div>

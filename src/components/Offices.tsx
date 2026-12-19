@@ -13,7 +13,7 @@ export function Offices() {
           eyebrow="Contact our team"
           title={
             <>
-              Visit us in <span className="text-gradient">{offices[0].city}</span>
+              Visit us in the <span className="text-gradient">{offices[0].city}</span>
             </>
           }
           description="Meet our team in person, or reach us by phone, email or WhatsApp."
@@ -38,9 +38,7 @@ export function Offices() {
                       <LiveClock timeZone={office.timeZone} />
                     </span>
                   </div>
-                  <h3 className="mt-7 font-display text-3xl font-bold text-ink-950">
-                    {office.city}, <span className="text-ink-400">{office.country}</span>
-                  </h3>
+                  <h3 className="mt-7 font-display text-3xl font-bold text-ink-950">{office.country}</h3>
                   <p className="mt-2 text-ink-500">{office.role}</p>
 
                   <ul className="mt-8 space-y-4 text-sm">
@@ -85,7 +83,7 @@ export function Offices() {
             <Reveal delay={120}>
               <div className="h-full min-h-80 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-sm">
                 <iframe
-                  title={`Map of the Palmgate ${office.city} office`}
+                  title="Map of the Palmgate office"
                   src={`https://www.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

@@ -23,7 +23,7 @@ const coursesJsonLd = {
         ...offices.map((o) => ({
           "@type": "CourseInstance",
           courseMode: "Onsite",
-          location: `${o.city}, ${o.country}`,
+          location: o.country,
           courseWorkload: `PT${trackHours(t)}H`,
         })),
         { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${trackHours(t)}H` },
@@ -50,7 +50,7 @@ export function SapCourse() {
               Build practical skills in <span className="text-gradient">SAP S/4HANA</span>
             </>
           }
-          description={`Structured SAP courses in ${site.city} and live online. Pick a course to see the syllabus, schedule and fees.`}
+          description={`Structured SAP courses in the ${site.countryShort} and live online. Pick a course to see the syllabus, schedule and fees.`}
         />
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

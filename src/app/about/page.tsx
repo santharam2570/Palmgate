@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 
 const facts = [
   { label: "Company", value: site.legalName },
-  { label: "Head office", value: `${site.city}, ${site.country}` },
+  { label: "Head office", value: site.country },
   { label: "Service lines", value: services.map((s) => s.navLabel).join(" · ") },
   { label: "Reach", value: "UAE-based companies, local and international talent, and global education" },
 ];

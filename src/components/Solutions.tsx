@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { getService, services, trainingCourseCount, type Service } from "@/lib/services";
+import { courseCategories, totalCourses } from "@/lib/courses";
+import { getService, services, type Service } from "@/lib/services";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -114,15 +115,14 @@ function WindowBar({ title }: { title: string }) {
 function SolutionVisual({ id }: { id: SolutionId }) {
   switch (id) {
     case "training": {
-      const disciplines = getService("training").sections.filter((s) => s.id !== "corporate");
-      const max = Math.max(...disciplines.map((d) => d.items?.length ?? 0));
+      const max = Math.max(...courseCategories.map((category) => category.courses.length));
       return (
         <>
           <WindowBar title="palmgate-academy / catalogue" />
           <div className="grid grid-cols-3 gap-3">
             {[
-              ["Courses", `${trainingCourseCount}+`, `${disciplines.length} disciplines`],
-              ["SAP modules", String(disciplines[0].items?.length ?? 0), "S/4HANA"],
+              ["Courses", String(totalCourses), `${courseCategories.length} disciplines`],
+              ["SAP courses", String(courseCategories[0].courses.length), "S/4HANA"],
               ["Delivery", "Blended", "On-site · Online"],
             ].map(([k, v, d]) => (
               <div key={k} className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
@@ -135,10 +135,10 @@ function SolutionVisual({ id }: { id: SolutionId }) {
           <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
             <p className="text-xs text-ink-400">Courses by discipline</p>
             <div className="mt-4 flex h-36 items-end gap-2">
-              {disciplines.map((d) => {
-                const h = ((d.items?.length ?? 0) / max) * 100;
+              {courseCategories.map((category) => {
+                const h = (category.courses.length / max) * 100;
                 return (
-                  <div key={d.id} className="flex flex-1 items-end gap-0.5">
+                  <div key={category.id} className="flex flex-1 items-end gap-0.5">
                     <span className="flex-1 rounded-t bg-palm-gradient" style={{ height: `${h}%` }} />
                     <span className="flex-1 rounded-t bg-white/15" style={{ height: `${h * 0.6}%` }} />
                   </div>
@@ -146,9 +146,9 @@ function SolutionVisual({ id }: { id: SolutionId }) {
               })}
             </div>
             <div className="mt-2 flex gap-2 text-center text-[0.6rem] text-ink-400">
-              {["SAP", "IT", "AI", "Civil", "Mech", "Business"].map((label) => (
-                <span key={label} className="flex-1 truncate">
-                  {label}
+              {courseCategories.map((category) => (
+                <span key={category.id} className="flex-1 truncate">
+                  {category.title}
                 </span>
               ))}
             </div>
@@ -186,7 +186,7 @@ function SolutionVisual({ id }: { id: SolutionId }) {
           </div>
           <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs text-emerald-200">
             <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
-            New hiring requirement received, Ajman
+            New hiring requirement received, UAE
           </div>
         </>
       );

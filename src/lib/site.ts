@@ -10,8 +10,8 @@ export const site = {
   url: "https://www.palmgateinternational.ae",
   email: "info@palmgateinternational.ae",
   phone: "+971 55 884 5766",
-  city: "Ajman",
   country: "United Arab Emirates",
+  countryShort: "UAE",
   social: {
     facebook: "https://www.facebook.com/palmgateinternational/",
     instagram: "https://www.instagram.com/palmgate_international/",
@@ -22,8 +22,10 @@ export const site = {
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/#services", menu: true },
+  { label: "Services", href: "/training", menu: true },
+  { label: "Courses", href: "/#courses" },
   { label: "Industries", href: "/industries" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
@@ -44,13 +46,13 @@ export type Office = {
 
 export const offices: Office[] = [
   {
-    id: "ajman",
+    id: "uae",
     label: "Head office",
-    city: site.city,
+    city: site.countryShort,
     country: site.country,
     role: "Corporate solutions, training, staffing and education enquiries",
-    address: [site.legalName, "Ajman", "United Arab Emirates"],
-    mapQuery: "Palmgate International FZC LLC, Ajman, United Arab Emirates",
+    address: [site.legalName, site.country],
+    mapQuery: `${site.legalName}, ${site.country}`,
     phone: site.phone,
     email: site.email,
     timeZone: "Asia/Dubai",

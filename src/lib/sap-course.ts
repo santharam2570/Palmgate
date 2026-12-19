@@ -261,7 +261,7 @@ export const sapBatches = [
   { id: "fasttrack", label: "Fast-track", schedule: "Mon–Fri · 4 hrs a day", hoursPerWeek: 20 },
 ] as const;
 
-export const sapModes = ["Classroom – Ajman", "Live online"] as const;
+export const sapModes = ["Classroom", "Live online"] as const;
 
 export const sapFeeIncludes = [
   "Live instructor-led sessions",

@@ -31,7 +31,7 @@ export function WhyChoose() {
               <div aria-hidden className="glow absolute -right-32 -bottom-32 size-[28rem] text-palm-500/20" />
               <div className="relative">
                 <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-palm-300 uppercase">
-                  <Globe className="size-4" /> UAE & international reach from {hq.city}
+                  <Globe className="size-4" /> UAE & international reach
                 </div>
                 <h3 className="mt-4 max-w-md font-display text-2xl font-bold text-white sm:text-3xl">
                   One Partner. Multiple Solutions. Global Reach.
@@ -51,9 +51,7 @@ export function WhyChoose() {
                       <p className="text-[0.65rem] font-semibold tracking-wider text-palm-300 uppercase">
                         {hq.label} · {hq.utc}
                       </p>
-                      <p className="font-display font-bold text-white">
-                        {hq.city}, {hq.country}
-                      </p>
+                      <p className="font-display font-bold text-white">{hq.country}</p>
                     </div>
                   </div>
                   <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">

@@ -75,7 +75,7 @@ export function Navbar() {
       >
         <p className="flex items-center gap-2">
           <MapPin className="size-3.5 text-palm-400" />
-          {site.legalName} · {site.city}, {site.country}
+          {site.legalName} · {site.country}
         </p>
         <div className="flex items-center gap-5">
           <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 transition hover:text-white">

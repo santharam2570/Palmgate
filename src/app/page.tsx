@@ -1,9 +1,10 @@
 import { CapabilityMarquee } from "@/components/CapabilityMarquee";
+import { CourseCatalog } from "@/components/CourseCatalog";
 import { CtaBand } from "@/components/CtaBand";
 import { Hero } from "@/components/Hero";
+import { HomeEnquiryModal } from "@/components/HomeEnquiryModal";
 import { HomeIntro } from "@/components/HomeIntro";
 import { Industries } from "@/components/Industries";
-import { Services } from "@/components/Services";
 import { Solutions } from "@/components/Solutions";
 import { WhyChoose } from "@/components/WhyChoose";
 import { pageMetadata } from "@/lib/seo";
@@ -50,10 +51,11 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
       />
+      <HomeEnquiryModal />
       <Hero />
       <CapabilityMarquee />
       <HomeIntro />
-      <Services />
+      <CourseCatalog jsonLd />
       <Solutions />
       <WhyChoose />
       <Industries />
